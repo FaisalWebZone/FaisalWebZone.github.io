@@ -739,6 +739,40 @@ const PROJECT_DATA = {
       'Stage 2 (Dynamic Word-Level Video ASL Benchmark — T=16 Frames): Achieved 89%–90% Training Accuracy and 87.60% Testing Accuracy across diverse signers, lighting conditions, and motion speeds.',
       'Demonstrated that dilated 1D TCN layers provide superior training stability and parallel temporal receptive fields compared to recurrent Bi-LSTM/GRU sequence models.'
     ]
+  },
+
+  ieee_compas_2025: {
+    tag: '🏆 IEEE XPLORE PUBLISHED PAPER • IEEE COMPAS 2025 (PAPER ID: 450)',
+    title:
+      'Design and Analysis of a GSM and GPS-Based Smart Stick for Visually Challenged Persons with Real-Time Location Sharing and Obstacle Detection',
+    tech: [
+      'IEEE Xplore Indexed (DOI: 10.1109/COMPAS67506.2025.11381727)',
+      'Arduino Uno (Embedded C/C++)',
+      'Ultrasonic Obstacle Sensor (HC-SR04)',
+      'Neo-6M GPS Geolocation Module',
+      'SIM800L GSM Emergency SMS Module',
+      'Proteus Circuit Simulation & Hardware Analysis'
+    ],
+    certImage: 'assets/Faisal_Ahmed_IEEE_COMPAS_2025_Certificate.jpg?v=29',
+    docUrl: 'assets/Faisal_Ahmed_IEEE_COMPAS_2025_Certificate.pdf?v=29',
+    docLabel: '📜 Open Official IEEE Certificate (PDF) ↗',
+    ieeeUrl: 'https://doi.org/10.1109/COMPAS67506.2025.11381727',
+    ieeeLabel: '🔗 View Published Paper on IEEE Xplore (DOI) ↗',
+    respHeading: '🔬 System Architecture, Hardware Design & Experimental Analysis',
+    skillsHeading: '🏆 Publication Metadata & Verified IEEE Credentials',
+    overview:
+      'Published in the 2025 IEEE 2nd International Conference on Computing, Applications and Systems (COMPAS 2025), pp. 1–6, held on October 23–24, 2025 at Islamic University, Kushtia, Bangladesh, and organized by the IEEE Computer Society Bangladesh Chapter (DOI: 10.1109/COMPAS67506.2025.11381727). Co-authored by Md Zahedul Islam Tapu, Nipa Akter, SK. Nur Alam, Sanjida Affrin Bristi, Faisal Ahmed, and Prof. Dr. Engr. Muhibul Haque Bhuyan (AIUB). This research designs, simulates, and empirically analyzes a low-cost, portable assistive smart blind stick combining real-time ultrasonic hazard detection with GPS/GSM emergency location sharing for visually challenged individuals.',
+    responsibilities: [
+      'Embedded Microcontroller & Ultrasonic Obstacle Detection: Engineered an Arduino-controlled assistive mobility architecture utilizing ultrasonic range sensing to continuously scan the path ahead and trigger instant auditory buzzer alerts when obstacles enter the safety threshold.',
+      'Real-Time GPS Tracking & GSM Emergency SOS System: Integrated a Neo-6M GPS receiver and SIM800L GSM cellular transceiver with an emergency push-button mechanism that dispatches automated SOS SMS alerts containing live latitude/longitude coordinates to family members or caregivers.',
+      'Proteus Simulation & Empirical Hardware Analysis: Validated circuit schematics, microcontroller firmware logic, obstacle detection range/latency, GPS satellite lock accuracy, ergonomics, and portable power consumption.'
+    ],
+    skills: [
+      'Conference: IEEE 2nd International Conference on Computing, Applications and Systems (COMPAS 2025), pp. 1–6',
+      'IEEE Xplore DOI: 10.1109/COMPAS67506.2025.11381727 (Publisher: IEEE)',
+      'Paper ID: 450 • Presented October 23–24, 2025 at Islamic University, Kushtia, Bangladesh',
+      'Organizer: IEEE Computer Society Bangladesh Chapter • Supervisor: Prof. Dr. Engr. Muhibul Haque Bhuyan (AIUB)'
+    ]
   }
 };
 
@@ -753,6 +787,12 @@ window.openProjectModal = function (key) {
   const skillsHtml = data.skills.map((s) => `<li>${s}</li>`).join('');
   const respHeading = data.respHeading || '🛠️ Key Engineering Contributions';
   const skillsHeading = data.skillsHeading || '⚡ Technologies &amp; Skills Demonstrated';
+  const certHtml = data.certImage
+    ? `<div class="modal-section-title">📜 Official IEEE COMPAS 2025 Certificate of Presentation</div>
+       <a href="${data.docUrl || data.certImage}" target="_blank" rel="noopener noreferrer" class="modal-cert-wrap" style="display:block;" title="Click to open full-resolution PDF Certificate">
+         <img src="${data.certImage}" alt="IEEE COMPAS 2025 Certificate of Presentation — Faisal Ahmed (Paper ID: 450)" />
+       </a>`
+    : '';
   const videoHtml = data.videoEmbed
     ? `<div class="modal-section-title">🎥 Project Demonstration Video</div>
        <div class="video-iframe-wrap">
@@ -772,12 +812,18 @@ window.openProjectModal = function (key) {
   } else {
     actionBtnHtml = `<span class="tech-chip" style="padding:8px 14px;">🏢 Enterprise Production Project @ Learning Shaper</span>`;
   }
+  const ieeeBtnHtml = data.ieeeUrl
+    ? `<a href="${data.ieeeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+         ${data.ieeeLabel || '🔗 View on IEEE Xplore ↗'}
+       </a>`
+    : '';
 
   container.innerHTML = `
     <div class="bento-tag">${data.tag}</div>
     <h3 class="bento-title" style="font-size:1.75rem;margin-bottom:12px;">${data.title}</h3>
     <div class="project-tech-stack" style="margin-bottom:18px;">${techHtml}</div>
     <p class="bento-text" style="font-size:1rem;">${data.overview}</p>
+    ${certHtml}
     ${videoHtml}
     <div class="modal-section-title">${respHeading}</div>
     <ul class="modal-list">${respHtml}</ul>
@@ -785,6 +831,7 @@ window.openProjectModal = function (key) {
     <ul class="modal-list">${skillsHtml}</ul>
     <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
       ${actionBtnHtml}
+      ${ieeeBtnHtml}
       <button class="btn btn-outline btn-sm" onclick="closeProjectModal()">Close</button>
     </div>
   `;
